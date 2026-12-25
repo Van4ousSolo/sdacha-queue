@@ -130,3 +130,24 @@ authorisation (D-12), multiple courses, delayed opening of booking.
    D-21: the threshold does not apply, but nobody books a slot that has started (`TOO_LATE`).
 5. ~~Does an active booking whose slot has already started block a new booking for the assignment?~~
    Closed by decision D-19: it does not.
+6. **Temporary closure of booking for a published window (pending owner decision).** A teacher
+   selects one window in the schedule and closes booking with a reason. The window stays in the
+   student schedule, with a distinct “Booking closed” notice and the reason. Students cannot make
+   new bookings in it. Reopening restores the usual eligibility checks. Bulk closure, notifications,
+   approvals and booking moves are out of scope.
+
+   Open questions for the owner:
+
+   - Which teachers can close and reopen a window? What can an assistant who hosts it see or do?
+     Can a teacher still book a student while student self-booking is closed?
+   - When can a window be closed or reopened (including once some slots have started)? Can an
+     already closed window be cancelled? What is the result of a repeat close or reopen request?
+   - How does closure affect existing bookings and the ability to cancel a booking or mark
+     attendance? If booking and closure are submitted together, when is a booking accepted?
+   - What reason text is valid, who sees it besides students, and what happens to it on reopen or
+     on a later closure? When several restrictions apply, what should the student see in the
+     schedule and which refusal should a booking attempt return?
+
+   Record the approved rule as an owner decision and update the reglament if it changes the course
+   rules. The [state map](../../design/state-map.md#7-temporary-window-closure-pending) lists the
+   cases to carry into the specification and design after approval.

@@ -20,8 +20,8 @@ checks:
 - A clause of the reglament edition in force (`docs/reglament/REG-QUEUE-2.md`, §N.M) or an owner
   decision D-NN from `docs/product/owner-decisions.md`.
 - The change spec in `openspec/changes/<id>/`: proposal, spec delta, tasks.
-- If the clause is not in the reglament — stop and ask the owner. Interpreting the rule yourself is
-  not allowed.
+- For a new or ambiguous rule, follow the [owner approval and handoff steps](../../docs/process/WORKFLOW.md#changes-to-a-booking-rule)
+  before writing the spec delta.
 
 ## Change
 

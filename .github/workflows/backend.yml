@@ -3,9 +3,29 @@ name: backend
 on:
   push:
     branches: [main]
-    paths: ["backend/**", "api/**", "openspec/**", "docs/reglament/**", "tools/check_refs.py", ".github/workflows/backend.yml"]
+    paths:
+      - 'backend/**'
+      - 'api/**'
+      - 'openspec/**'
+      - 'docs/reglament/**'
+      - 'docs/product/PRD.md'
+      - 'docs/product/owner-decisions.md'
+      - 'tools/check_refs.py'
+      - '.github/workflows/backend.yml'
+      - 'redocly.yaml'
+      - '.redocly.lint-ignore.yaml'
   pull_request:
-    paths: ["backend/**", "api/**", "openspec/**", "docs/reglament/**", "tools/check_refs.py", ".github/workflows/backend.yml"]
+    paths:
+      - 'backend/**'
+      - 'api/**'
+      - 'openspec/**'
+      - 'docs/reglament/**'
+      - 'docs/product/PRD.md'
+      - 'docs/product/owner-decisions.md'
+      - 'tools/check_refs.py'
+      - '.github/workflows/backend.yml'
+      - 'redocly.yaml'
+      - '.redocly.lint-ignore.yaml'
   workflow_dispatch:
 
 permissions:
@@ -20,6 +40,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
@@ -31,6 +55,14 @@ jobs:
       - name: Trace reglament → specs → contract
         working-directory: .
         run: python3 tools/check_refs.py
+
+      - name: OpenSpec structure
+        working-directory: .
+        run: npx -y @fission-ai/openspec@2.2.0 validate --all --strict
+
+      - name: OpenAPI lint
+        working-directory: .
+        run: npx -y @redocly/cli@2.85.0 lint api/openapi.yaml
 
       - name: Models regenerated from the contract and committed
         run: |
