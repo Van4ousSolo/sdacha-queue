@@ -44,6 +44,28 @@ on its own.
    `release` — a changelog from commits and an AI draft of the notes. **The owner edits and
    publishes.**
 
+## Changes to a booking rule
+
+Before taking an issue into implementation, record the applicable active clause or approved owner
+decision and any open questions. If the rule is missing or the sources disagree, mark the issue
+`needs-reglament-change` when a reglament change is needed and ask the owner for a ruling. Keep the
+open questions in the PRD and link them from the issue. Drafts can be reviewed while approval is
+pending. Start the spec delta and implementation from the recorded decision once approved. The
+reviewer checks that the cited source actually covers the proposed rule.
+
+Use the issue and its linked artifacts to hand work to each agent:
+
+1. Give the spec and design agents the approved source and observable acceptance scenarios. Review
+   the state map with the spec, including combinations of restrictions and what a user sees when
+   a booking attempt fails after loading the schedule.
+2. Give the contract author the spec delta and reviewed state map. Review the data for display and
+   the refusal for the write operation together. Once the contract is agreed, regenerate types and
+   split work so the backend owns persistence and rules and the frontend owns rendering and actions.
+3. Give the reviewer the issue, delta, state-map rows and contract diff, with a test or manual check
+   for each acceptance scenario. For a reversible window change, verify the server refusal from a
+   stale view, which existing data survives the transition and which restrictions still apply after
+   reopening. Derive checks from the approved scenarios and capture a failing run before implementation.
+
 ## Rules for AI steps
 
 1. **Context follows the task, not the whole repository.** `tools/ai/context.py` assembles the

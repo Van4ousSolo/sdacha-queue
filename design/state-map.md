@@ -137,3 +137,23 @@ bookings.”; the day schedule — “Could not load the day schedule.”.
 
 Empty states: for a student — “No windows this week. A teacher publishes windows in advance — check
 back later”; in the day schedule — “No windows on this day”.
+
+## 7. Temporary window closure (pending)
+
+Use this list for design review once [PRD §7, item 6](../docs/product/PRD.md#7-open-questions) is
+resolved. The rows above describe the current contract. For each case below, map the future response
+to the visible label, reason, enabled action and refresh behaviour.
+
+| Case | What the design review should show |
+| --- | --- |
+| Published window, free eligible slot | The ordinary booking action is available. |
+| Booking closed by a teacher, eligible slot before closure | The window remains visible with “Booking closed” and the reason. The student cannot select the slot for a new booking. |
+| Closed window with a taken slot or the student's own booking | The window notice and slot occupancy or ownership remain distinguishable. Booking-card and attendance actions follow the owner's decision. |
+| Closed window and another restriction (e.g. lead time or no-show limit) | Window closure is identifiable separately. Use the approved precedence for the slot text and refusal. |
+| Cancelled window | The existing “Window cancelled” state is still distinguishable. |
+| Closure after the student selects a slot | The server refuses the submission while the window is closed. Show the current schedule state and reason after refreshing. |
+| Reopened window | Eligible slots can be booked again. Taken or otherwise restricted slots follow the existing rules. |
+| Teacher's schedule | A teacher can target one window. Review the close form with reason, reopen action and failed submission against the approved permissions and transitions. |
+
+Review the teacher and student screens together with §§1 and 4. The state and its reason should be
+understandable from text and available in keyboard navigation.
